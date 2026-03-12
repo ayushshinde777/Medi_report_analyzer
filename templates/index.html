@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediScan AI — Clinical Diagnosis System</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0B1E3E;
+            --navy-mid: #1A3560;
+            --teal: #00869A;
+            --teal-light: #00A8BF;
+            --teal-pale: #E0F4F7;
+            --red-alert: #C0392B;
+            --green-clear: #1B7A4E;
+            --white: #FFFFFF;
+            --off-white: #F4F7FA;
+            --grey-light: #E8EDF3;
+            --grey-mid: #9BACC0;
+            --grey-dark: #4A5F78;
+            --text: #1C2D45;
+            --border: #D0DAE8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--off-white);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        /* ─── SIDEBAR ─────────────────────────────── */
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 72px;
+            height: 100vh;
+            background: var(--navy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0;
+            z-index: 100;
+            gap: 8px;
+        }
+
+        .sidebar-logo {
+            width: 42px;
+            height: 42px;
+            background: var(--teal);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .sidebar-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--grey-mid);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sidebar-icon:hover, .sidebar-icon.active {
+            background: rgba(0,134,154,0.2);
+            color: var(--teal-light);
+        }
+
+        /* ─── TOPBAR ──────────────────────────────── */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 72px;
+            right: 0;
+            height: 64px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 36px;
+            justify-content: space-between;
+            z-index: 99;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dept-badge {
+            background: var(--teal-pale);
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .topbar-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2em;
+            color: var(--navy);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--grey-dark);
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #2ECC71;
+            box-shadow: 0 0 0 3px rgba(46,204,113,0.2);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(46,204,113,0.2); }
+            50% { box-shadow: 0 0 0 6px rgba(46,204,113,0.08); }
+        }
+
+        .user-avatar {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ─── MAIN LAYOUT ─────────────────────────── */
+        .main {
+            margin-left: 72px;
+            padding-top: 64px;
+            min-height: 100vh;
+        }
+
+        .page-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 36px;
+        }
+
+        /* ─── PAGE HEADER ─────────────────────────── */
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 36px;
+        }
+
+        .page-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2em;
+            color: var(--navy);
+            line-height: 1.15;
+        }
+
+        .page-subtitle {
+            color: var(--grey-dark);
+            margin-top: 6px;
+            font-size: 0.95em;
+            font-weight: 300;
+        }
+
+        .ai-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--navy);
+            color: var(--teal-light);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        .ai-badge::before {
+            content: '';
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--teal-light);
+            animation: pulse-green 2s infinite;
+        }
+
+        /* ─── DIVIDER ROW ─────────────────────────── */
+        .divider-row {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 32px;
+        }
+
+        .divider-seg {
+            height: 4px;
+            border-radius: 2px;
+            flex: 1;
+            background: var(--grey-light);
+        }
+
+        .divider-seg.fill { background: var(--teal); }
+
+        /* ─── INPUT CARD ──────────────────────────── */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            padding: 18px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--white);
+        }
+
+        .card-icon {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            background: var(--teal-pale);
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1em;
+            color: var(--navy);
+        }
+
+        .card-subtitle {
+            font-size: 0.8em;
+            color: var(--grey-mid);
+            margin-top: 1px;
+        }
+
+        .card-body {
+            padding: 28px;
+        }
+
+        /* ─── METHOD TABS ─────────────────────────── */
+        .method-tabs {
+            display: flex;
+            gap: 0;
+            background: var(--grey-light);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+
+        .method-tab {
+            flex: 1;
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 7px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88em;
+            font-weight: 500;
+            color: var(--grey-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .method-tab.active {
+            background: var(--white);
+            color: var(--navy);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* ─── UPLOAD AREA ─────────────────────────── */
+        .input-section { display: none; }
+        .input-section.active { display: block; }
+
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 48px 32px;
+            text-align: center;
+            background: var(--off-white);
+            cursor: pointer;
+            transition: all 0.25s;
+            position: relative;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--teal);
+            background: var(--teal-pale);
+        }
+
+        .upload-zone input[type="file"] { display: none; }
+
+        .upload-cross {
+            width: 64px; height: 64px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            position: relative;
+        }
+
+        .upload-cross::before,
+        .upload-cross::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 2px;
+        }
+        .upload-cross::before { width: 24px; height: 4px; }
+        .upload-cross::after { width: 4px; height: 24px; }
+
+        .upload-title {
+            font-weight: 600;
+            font-size: 1em;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .upload-hint {
+            font-size: 0.83em;
+            color: var(--grey-mid);
+        }
+
+        .file-types {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .file-tag {
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--grey-dark);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 4px;
+        }
+
+        .file-selected {
+            margin-top: 14px;
+            font-size: 0.88em;
+            font-weight: 500;
+            color: var(--teal);
+        }
+
+        /* ─── TEXT INPUT ──────────────────────────── */
+        .text-zone {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .text-zone-header {
+            background: var(--off-white);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot.red { background: #FF5F57; }
+        .dot.yellow { background: #FEBC2E; }
+        .dot.green { background: #28C840; }
+
+        .text-zone textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            border: none;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text);
+            resize: vertical;
+            background: var(--white);
+        }
+
+        .text-zone textarea:focus { outline: none; }
+        .text-zone textarea::placeholder { color: var(--grey-mid); }
+
+        .text-zone-footer {
+            background: var(--off-white);
+            border-top: 1px solid var(--border);
+            padding: 8px 16px;
+            font-size: 11px;
+            color: var(--grey-mid);
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* ─── ACTION ROW ──────────────────────────── */
+        .action-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--teal);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0,134,154,0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--grey-dark);
+            border: 1px solid var(--border);
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--grey-dark);
+            color: var(--navy);
+        }
+
+        /* ─── PROCESSING ──────────────────────────── */
+        .processing { display: none; }
+        .processing.active { display: block; }
+
+        .process-card {
+            background: var(--navy);
+            border-radius: 16px;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .ecg-line {
+            width: 100%;
+            height: 60px;
+            margin: 24px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ecg-svg {
+            width: 200%;
+            height: 100%;
+            animation: scrollECG 2s linear infinite;
+        }
+
+        @keyframes scrollECG {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .process-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6em;
+            margin-bottom: 6px;
+        }
+
+        .process-subtitle {
+            color: var(--grey-mid);
+            font-size: 0.9em;
+        }
+
+        .steps-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .step-node {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 18px 12px;
+            transition: all 0.4s;
+        }
+
+        .step-node.active {
+            background: rgba(0,134,154,0.25);
+            border-color: var(--teal-light);
+        }
+
+        .step-node.completed {
+            background: rgba(27,122,78,0.2);
+            border-color: #2ECC71;
+        }
+
+        .step-num {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 11px;
+            color: var(--grey-mid);
+            margin-bottom: 8px;
+        }
+
+        .step-label {
+            font-size: 0.82em;
+            color: var(--grey-light);
+        }
+
+        /* ─── RESULTS ─────────────────────────────── */
+        .results { display: none; }
+        .results.active { display: block; }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 32px 0 16px;
+        }
+
+        .section-label-text {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--grey-mid);
+            white-space: nowrap;
+        }
+
+        .section-label-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Parameters */
+        .params-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .param-cell {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .param-cell::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+            background: var(--teal);
+        }
+
+        .param-label {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--grey-mid);
+            margin-bottom: 6px;
+        }
+
+        .param-value {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.25em;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        /* Predictions */
+        .predictions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .pred-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.25s;
+        }
+
+        .pred-card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .pred-card.negative { border-top: 3px solid var(--green-clear); }
+        .pred-card.positive { border-top: 3px solid var(--red-alert); }
+
+        .pred-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .pred-name {
+            font-weight: 600;
+            font-size: 1em;
+            color: var(--navy);
+        }
+
+        .pred-status-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .pred-status-badge.negative {
+            background: #E8F8EF;
+            color: var(--green-clear);
+        }
+
+        .pred-status-badge.positive {
+            background: #FDEEEC;
+            color: var(--red-alert);
+        }
+
+        .pred-result {
+            font-size: 0.88em;
+            color: var(--grey-dark);
+            margin-bottom: 14px;
+        }
+
+        .confidence-track {
+            background: var(--grey-light);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .confidence-bar {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-light));
+            transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        .confidence-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .confidence-label {
+            font-size: 11px;
+            color: var(--grey-mid);
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .confidence-val {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--teal);
+        }
+
+        .features-info {
+            font-size: 11px;
+            color: var(--grey-mid);
+            margin-top: 10px;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* Summary */
+        .summary-panel {
+            background: var(--navy);
+            border-radius: 16px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .summary-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .summary-header-icon {
+            width: 36px; height: 36px;
+            background: var(--teal);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .summary-header-text {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2em;
+        }
+
+        .summary-body {
+            padding: 32px;
+            display: grid;
+            gap: 28px;
+        }
+
+        .summary-block h3 {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 12px;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .summary-block p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.93em;
+            line-height: 1.7;
+        }
+
+        .summary-list {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .summary-list li {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: rgba(255,255,255,0.8);
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .list-bullet {
+            color: var(--teal-light);
+            margin-top: 1px;
+        }
+
+        .alert-strip {
+            background: rgba(192,57,43,0.15);
+            border: 1px solid rgba(192,57,43,0.4);
+            border-radius: 10px;
+            padding: 16px 20px;
+        }
+
+        .alert-strip h3 {
+            color: #FF6B6B !important;
+        }
+
+        /* Disclaimer */
+        .disclaimer-bar {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: var(--white);
+            border: 1px solid #FFD580;
+            border-left: 4px solid #F0A500;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-top: 24px;
+        }
+
+        .disclaimer-icon { font-size: 20px; }
+
+        .disclaimer-text {
+            font-size: 0.83em;
+            color: var(--grey-dark);
+            line-height: 1.6;
+        }
+
+        .disclaimer-text strong {
+            color: #8B5E00;
+        }
+
+        /* Error */
+        .error-msg {
+            display: none;
+            background: #FDEEEC;
+            border: 1px solid #F5B7B1;
+            border-left: 4px solid var(--red-alert);
+            border-radius: 10px;
+            padding: 16px 20px;
+            color: var(--red-alert);
+            font-size: 0.9em;
+            margin-bottom: 16px;
+        }
+
+        .error-msg.active { display: block; }
+
+        /* Footer stat bar */
+        .stat-bar {
+            display: flex;
+            gap: 0;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .stat-item {
+            flex: 1;
+            padding: 16px 20px;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-val {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.3em;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .stat-key {
+            font-size: 11px;
+            color: var(--grey-mid);
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        @media (max-width: 860px) {
+            .sidebar { width: 56px; }
+            .main { margin-left: 56px; }
+            .topbar { left: 56px; }
+            .steps-track { grid-template-columns: repeat(2, 1fr); }
+            .predictions-grid { grid-template-columns: 1fr; }
+            .stat-bar { flex-wrap: wrap; }
+            .page-header { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+    <div class="sidebar-logo">🏥</div>
+    <div class="sidebar-icon active">🔬</div>
+    <div class="sidebar-icon">📊</div>
+    <div class="sidebar-icon">🗂️</div>
+    <div class="sidebar-icon">👤</div>
+    <div class="sidebar-icon" style="margin-top: auto;">⚙️</div>
+</nav>
+
+<!-- Topbar -->
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="dept-badge">Diagnostics</span>
+        <span class="topbar-title">MediScan AI Clinical System</span>
+    </div>
+    <div class="topbar-right">
+       
+        <div class="user-avatar">DR</div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main">
+    <div class="page-content">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">AI-Assisted Report Analysis</h1>
+                <p class="page-subtitle">Upload or paste a medical report to generate ML-powered diagnostic predictions</p>
+            </div>
+            </div>
+
+        
+
+        <!-- Stats bar -->
+        <div class="stat-bar">
+            <div class="stat-item">
+                <div class="stat-val">97.4%</div>
+                <div class="stat-key">Model Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">32</div>
+                <div class="stat-key">Diseases Screened</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">&lt; 30s</div>
+                <div class="stat-key">Avg. Analysis Time</div>
+            </div>
+            
+        </div>
+
+        <!-- Input Card -->
+        <div class="card" id="inputCard">
+            <div class="card-header">
+                <div class="card-icon">📋</div>
+                <div>
+                    <div class="card-title">Patient Report Input</div>
+                    <div class="card-subtitle">Upload a scanned report or paste lab values directly</div>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <!-- Method Tabs -->
+                <div class="method-tabs">
+                    <button class="method-tab active" data-method="file">📄 Upload File</button>
+                    <button class="method-tab" data-method="text">⌨️ Paste Text</button>
+                </div>
+
+                <!-- File Upload -->
+                <div class="input-section active" id="fileInputSection">
+                    <div class="upload-zone" id="uploadArea">
+                        <div class="upload-cross"></div>
+                        <div class="upload-title">Drop report file here, or click to browse</div>
+                        <div class="upload-hint">Maximum file size: 10 MB</div>
+                        <div class="file-types">
+                            <span class="file-tag">.PDF</span>
+                            <span class="file-tag">.PNG</span>
+                            <span class="file-tag">.JPG</span>
+                            <span class="file-tag">.JPEG</span>
+                        </div>
+                        <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg">
+                        <div class="file-selected" id="fileName"></div>
+                    </div>
+                </div>
+
+                <!-- Text Input -->
+                <div class="input-section" id="textInputSection">
+                    <div class="text-zone">
+                        <div class="text-zone-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <textarea id="textInput" placeholder="HEMOGLOBIN: 13.5 g/dL
+Hematocrit (PCV): 43.3 %
+Total RBC: 4.74 X 10^6/µL
+TOTAL LEUCOCYTE COUNT (WBC): 7.04 X 10³ / µL
+Neutrophils: 65.7 %
+Lymphocytes: 28.1 %
+PLATELET COUNT: 293 X 10³ / µL&#10;&#10;// Paste full lab report text here..."></textarea>
+                        <div class="text-zone-footer">report.txt — UTF-8 — Lab Values</div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="action-row">
+                    <button class="btn-primary" id="analyzeBtn" style="display:none">
+                        🔬 Run Diagnostic Analysis
+                    </button>
+                    <button class="btn-ghost" id="clearBtn" style="display:none">
+                        ✕ Clear
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Error -->
+        <div class="error-msg" id="errorMessage"></div>
+
+        <!-- Processing Section -->
+        <div class="processing" id="processingSection">
+            <div class="process-card">
+                <div class="process-title">Analyzing Report</div>
+                <div class="process-subtitle">Please wait — AI models are processing your data</div>
+
+                <div class="ecg-line">
+                    <svg class="ecg-svg" viewBox="0 0 800 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Repeat ECG pattern -->
+                        <polyline points="0,30 40,30 50,30 60,10 65,50 70,5 75,55 80,30 130,30 170,30 180,10 185,50 190,5 195,55 200,30 250,30 290,30 300,10 305,50 310,5 315,55 320,30 370,30 410,30 420,10 425,50 430,5 435,55 440,30 490,30 530,30 540,10 545,50 550,5 555,55 560,30 610,30 650,30 660,10 665,50 670,5 675,55 680,30 730,30 770,30 780,10 785,50 790,5 795,55 800,30"
+                              stroke="#00A8BF" stroke-width="2" fill="none" opacity="0.8"/>
+                        <polyline points="0,30 40,30 50,30 60,10 65,50 70,5 75,55 80,30 130,30 170,30 180,10 185,50 190,5 195,55 200,30 250,30 290,30 300,10 305,50 310,5 315,55 320,30 370,30 410,30 420,10 425,50 430,5 435,55 440,30 490,30 530,30 540,10 545,50 550,5 555,55 560,30 610,30 650,30 660,10 665,50 670,5 675,55 680,30 730,30 770,30 780,10 785,50 790,5 795,55 800,30"
+                              stroke="#00A8BF" stroke-width="2" fill="none" opacity="0.8" transform="translate(800, 0)"/>
+                    </svg>
+                </div>
+
+                <div class="steps-track">
+                    <div class="step-node" id="step1">
+                        <div class="step-num">01 / 04</div>
+                        <div class="step-label">Text Extraction</div>
+                    </div>
+                    <div class="step-node" id="step2">
+                        <div class="step-num">02 / 04</div>
+                        <div class="step-label">Parameter Parsing</div>
+                    </div>
+                    <div class="step-node" id="step3">
+                        <div class="step-num">03 / 04</div>
+                        <div class="step-label">ML Prediction</div>
+                    </div>
+                    <div class="step-node" id="step4">
+                        <div class="step-num">04 / 04</div>
+                        <div class="step-label">Summary Generation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results" id="resultsSection">
+
+            <!-- Parameters -->
+            <div class="section-label">
+                <span class="section-label-text">Extracted Parameters</span>
+                <span class="section-label-line"></span>
+            </div>
+            <div class="params-grid" id="parametersGrid"></div>
+
+            <!-- Predictions -->
+            <div class="section-label">
+                <span class="section-label-text">Disease Predictions</span>
+                <span class="section-label-line"></span>
+            </div>
+            <div class="predictions-grid" id="predictionsGrid"></div>
+
+            <!-- AI Summary -->
+            <div class="section-label">
+                <span class="section-label-text">AI Clinical Summary</span>
+                <span class="section-label-line"></span>
+            </div>
+            <div class="summary-panel">
+                <div class="summary-header">
+                    <div class="summary-header-icon">🧠</div>
+                    <span class="summary-header-text">Generated Clinical Findings</span>
+                </div>
+                <div class="summary-body">
+                    <div class="summary-block" id="overallAssessment"></div>
+                    <div class="summary-block" id="detailedFindings"></div>
+                    <div class="summary-block" id="recommendations"></div>
+                    <div class="summary-block" id="alerts"></div>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer-bar">
+                <span class="disclaimer-icon">⚠️</span>
+                <div class="disclaimer-text">
+                    <strong>Medical Disclaimer:</strong> This is an AI-assisted analysis tool intended for educational and research purposes only.
+                    All predictions are generated by machine learning models and must not substitute for professional clinical judgment.
+                    Always consult a qualified healthcare professional for diagnosis and treatment decisions.
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button class="btn-primary" onclick="location.reload()">🔄 Analyze Another Report</button>
+            </div>
+        </div>
+
+    </div><!-- /page-content -->
+</main>
+
+<script>
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const textInput = document.getElementById('textInput');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const processingSection = document.getElementById('processingSection');
+    const resultsSection = document.getElementById('resultsSection');
+    const errorMessage = document.getElementById('errorMessage');
+
+    let selectedFile = null;
+    let currentInputMethod = 'file';
+
+    // Method Tabs
+    document.querySelectorAll('.method-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const method = tab.dataset.method;
+            document.querySelectorAll('.input-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${method}InputSection`).classList.add('active');
+            currentInputMethod = method;
+            updateAnalyzeButton();
+        });
+    });
+
+    fileInput.addEventListener('change', e => {
+        selectedFile = e.target.files[0];
+        if (selectedFile) fileName.textContent = '✓ ' + selectedFile.name;
+        updateAnalyzeButton();
+    });
+
+    textInput.addEventListener('input', updateAnalyzeButton);
+
+    uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+    uploadArea.addEventListener('drop', e => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        selectedFile = e.dataTransfer.files[0];
+        if (selectedFile) { fileName.textContent = '✓ ' + selectedFile.name; updateAnalyzeButton(); }
+    });
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    clearBtn.addEventListener('click', () => {
+        if (currentInputMethod === 'file') { fileInput.value = ''; selectedFile = null; fileName.textContent = ''; }
+        else textInput.value = '';
+        updateAnalyzeButton();
+    });
+
+    analyzeBtn.addEventListener('click', analyzeReport);
+
+    function updateAnalyzeButton() {
+        const has = currentInputMethod === 'file' ? !!selectedFile : textInput.value.trim().length > 0;
+        analyzeBtn.style.display = has ? 'inline-flex' : 'none';
+        clearBtn.style.display = has ? 'inline-flex' : 'none';
+    }
+
+    async function analyzeReport() {
+        analyzeBtn.disabled = true;
+        processingSection.classList.add('active');
+        resultsSection.classList.remove('active');
+        errorMessage.classList.remove('active');
+        document.getElementById('inputCard').style.opacity = '0.5';
+        simulateProgress();
+
+        try {
+            let response;
+            if (currentInputMethod === 'file') {
+                if (!selectedFile) throw new Error('Please select a file first');
+                const formData = new FormData();
+                formData.append('file', selectedFile);
+                response = await fetch('http://localhost:5000/api/analyze', { method: 'POST', body: formData });
+            } else {
+                const text = textInput.value.trim();
+                if (!text) throw new Error('Please enter medical report text');
+                response = await fetch('http://localhost:5000/api/analyze-text', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, patient_name: 'Patient' })
+                });
+            }
+            const data = await response.json();
+            if (data.status === 'success') {
+                processingSection.classList.remove('active');
+                document.getElementById('inputCard').style.opacity = '1';
+                displayResults(data);
+            } else {
+                throw new Error(data.message || 'Analysis failed');
+            }
+        } catch (error) {
+            processingSection.classList.remove('active');
+            document.getElementById('inputCard').style.opacity = '1';
+            showError('Connection error: ' + error.message);
+            analyzeBtn.disabled = false;
+        }
+    }
+
+    function simulateProgress() {
+        const steps = ['step1','step2','step3','step4'];
+        let i = 0;
+        const iv = setInterval(() => {
+            if (i > 0) { document.getElementById(steps[i-1]).classList.remove('active'); document.getElementById(steps[i-1]).classList.add('completed'); }
+            if (i < steps.length) { document.getElementById(steps[i]).classList.add('active'); i++; }
+            else clearInterval(iv);
+        }, 1500);
+    }
+
+    function displayResults(data) {
+        displayParameters(data.extracted_parameters);
+        displayPredictions(data.predictions);
+        displayAISummary(data.ai_summary);
+        resultsSection.classList.add('active');
+        resultsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function displayParameters(parameters) {
+        const grid = document.getElementById('parametersGrid');
+        grid.innerHTML = '';
+        for (const [name, value] of Object.entries(parameters)) {
+            const cell = document.createElement('div');
+            cell.className = 'param-cell';
+            cell.innerHTML = `<div class="param-label">${formatParamName(name)}</div><div class="param-value">${value}</div>`;
+            grid.appendChild(cell);
+        }
+    }
+
+    function displayPredictions(predictions) {
+        const grid = document.getElementById('predictionsGrid');
+        grid.innerHTML = '';
+        predictions.forEach(pred => {
+            const isPos = pred.status === 'POSITIVE';
+            const card = document.createElement('div');
+            card.className = `pred-card ${isPos ? 'positive' : 'negative'}`;
+            card.innerHTML = `
+                <div class="pred-header">
+                    <div class="pred-name">${pred.disease}</div>
+                    <span class="pred-status-badge ${isPos ? 'positive' : 'negative'}">${isPos ? '● Positive' : '● Negative'}</span>
+                </div>
+                <div class="pred-result">${pred.result}</div>
+                <div class="confidence-track"><div class="confidence-bar" style="width:${pred.confidence}%"></div></div>
+                <div class="confidence-row">
+                    <span class="confidence-label">CONFIDENCE</span>
+                    <span class="confidence-val">${pred.confidence}%</span>
+                </div>
+                <div class="features-info">Features: ${pred.features_used}/${pred.total_features} matched</div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function displayAISummary(summary) {
+        if (!summary) return;
+        document.getElementById('overallAssessment').innerHTML = `
+            <h3>Overall Assessment</h3>
+            <p>${summary.overall_assessment}</p>`;
+        if (summary.detailed_findings?.length) {
+            document.getElementById('detailedFindings').innerHTML = `
+                <h3>Detailed Findings</h3>
+                <ul class="summary-list">${summary.detailed_findings.map(f => `<li><span class="list-bullet">›</span>${f}</li>`).join('')}</ul>`;
+        }
+        if (summary.recommendations?.length) {
+            document.getElementById('recommendations').innerHTML = `
+                <h3>Recommendations</h3>
+                <ul class="summary-list">${summary.recommendations.map((r,i) => `<li><span class="list-bullet">${i+1}.</span>${r}</li>`).join('')}</ul>`;
+        }
+        if (summary.alerts?.length) {
+            document.getElementById('alerts').innerHTML = `
+                <div class="alert-strip">
+                    <h3>Critical Alerts</h3>
+                    <ul class="summary-list" style="margin-top:10px">${summary.alerts.map(a => `<li><span class="list-bullet">⚠</span>${a}</li>`).join('')}</ul>
+                </div>`;
+        }
+    }
+
+    function formatParamName(name) {
+        return name.replace(/_/g,' ').replace(/([A-Z])/g,' $1').trim().toUpperCase();
+    }
+
+    function showError(msg) {
+        errorMessage.textContent = msg;
+        errorMessage.classList.add('active');
+        setTimeout(() => errorMessage.classList.remove('active'), 5000);
+    }
+
+    updateAnalyzeButton();
+</script>
+</body>
+</html>

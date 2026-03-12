@@ -1,0 +1,56 @@
+PROCESSED AT : it:
+D37/1 Te MIDG Turbhe, Rech ow B Thyrocare
+Navi Mombai-400 703 COLLEGE of AMERICAN PATHOLOGISTS Tests you can trust
+
+g Thyrocare Technologies Limited, D-37/3, TTC MIOC, Turbhe, Navi Mumbai - 400 703 @ 9870666333 M wellness@thyrocare.com
+NAME : MR MOHAN SHINDE (73Y/M) SAMPLE COLLECTED AT:
+REF. BY : DR MANOJ] LOKHANDE (4213014126),APEKSHA LAB,K3, 704,GOKUL
+TEST NAME METHODOLOGY VALUE UNITS Bio. Ref. Interval.
+HEMOGLOBIN SLS-Hemoglobin Method 13.5 g/dL 13.0-17.0
+Hematocrit (PCV) CPH Detection 43.3 % 40.0-50.0
+Total RBC HF & EI 4.74 X 1046/uL 4.5-5.5
+Mean Corpuscular Volume (MCV) Calculated 91.4 fL 83.0-101.0
+Mean Corpuscular Hemoglobin (MCH) Calculated 28.5 pq 27.0-32.0
+Mean Corp.Hemo. Conc (MCHC) Calculated 31.2 g/dL 31.5-34.5
+Red Cell Distribution Width - SD (RDW-SD) Calculated 45.9 fL 39-46
+Red Cell Distribution Width (RDW - CV) Calculated 13.5 % 11.6-14
+RED CELL DISTRIBUTION WIDTH INDEX (RDWI) Calculated 260.3 - *Refer Note below
+MENTZER INDEX Calculated 19.3 - *Refer Note below
+TOTAL LEUCOCYTE COUNT (WBC) HF & FC 7.04 X 103 / ul 4.0 - 10.0
+DIFFERENTIAL LEUCOCYTE COUNT
+Neutrophils Percentage Flow Cytometry 65.7 % 40-80
+Lymphocytes Percentage Flow Cytometry 28.1 % 20-40
+Monocytes Percentage Flow Cytometry 3.1 % 2-10
+Eosinophils Percentage Flow Cytometry 2.4 % 1-6
+Basophils Percentage Flow Cytometry 0.6 % 0-2
+Immature Granulocyte Percentage (IG%) Flow Cytometry 0.1 % 0-0.5
+Nucleated Red Blood Cells % Flow Cytometry 0.01 % 0.0-5.0
+ABSOLUTE LEUCOCYTE COUNT
+Neutrophils - Absolute Count Calculated 4.63 X 103 / uL 2.0-7.0
+Lymphocytes - Absolute Count Calculated 1.98 X 103 / uL 1.0-3.0
+Monocytes - Absolute Count Calculated 0.22 X 103 / UL 0.2 - 1.0
+Basophils - Absolute Count Calculated 0.04 X 103 / uL 0.02 - 0.1
+Eosinophils - Absolute Count Calculated 0.17 X 103 / UL 0.02 - 0.5
+Immature Granulocytes (IG) Calculated 0.01 X 103 / uL 0-0.3
+Nucleated Red Blood Cells Calculated 0.01 X 103 / uL 0.0-0.5
+PLATELET COUNT HF & EI 293 X 103 / UL 150-410
+Mean Platelet Volume (MPV) Calculated 8.9 fL 6.5-12
+Platelet Distribution Width (PDW) Calculated 8.9 fL 9.6-15.2
+Platelet to Large Cell Ratio (PLCR) Calculated 15.8 % 19.7-42.4
+Plateletcrit (PCT) Calculated 0.26 % 0.19-0.39
+Remarks: Alert!!! Predominantly normocytic normochromic with ovalocytes. Platelets:Appear adequate insmear.s—=~=CSs~=“‘Cs~S*t=‘CS*‘C:~S*S
+*Note - Mentzer index (MI), RDW-CV and RDWI are hematological indices to differentiate between Iron Deficiency Anemia (IDA) and Beta
+Thalassemia Trait (BTT). MI >13, RDWI >220 and RDW-CV >14 more likely to be IDA. MI <13, RDWI <220, and RDW-CV <14 more likely
+to be BTT. Suggested Clinical correlation. BTT to be confirmed with HB electrophoresis if clinically indicated.
+Method : Fully automated bidirectional analyser (6 Part Differential SYSMEX XN-1000)
+(Reference : *FC- flowcytometry, *HF- hydrodynamic focussing, *EI- Electric Impedence, *Hb- hemoglobin, *CPH- Cumulative pulse height)
+
+~~ End of report ~~
+
+Sample Collected on (SCT) 225 Apr 2025 11:28 . ee
+Sample Received on (SRT) 225 Apr 2025 15:31 we | “ 7
+Report Released on (RRT) :25 Apr 2025 16:47 Qype ee
+Sample Type OF rea : EDTA Whole Blood ~
+Labcode ee : 2504087491/AB641 Dr Renuka MD(Path) Dr Arshiya MD(Path)
+Barcode fae ea  DAL75554 Page : 1 of 2
+Scan QR code to verify authenticity of reported results; active for 30 days from release time.
